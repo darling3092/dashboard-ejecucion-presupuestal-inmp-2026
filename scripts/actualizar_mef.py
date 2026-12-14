@@ -1,0 +1,254 @@
+#!/usr/bin/env python3
+"""Actualiza el snapshot ligero del INMP desde Consulta Amigable del MEF.
+
+La consulta se realiza directamente sobre las seis vistas agregadas oficiales.
+No descarga el archivo nacional ni usa proxys CORS de terceros.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import ssl
+import tempfile
+import time
+import urllib.parse
+import urllib.request
+from datetime import datetime, timezone
+from html.parser import HTMLParser
+from pathlib import Path
+from typing import Any
+
+
+BASE_URL = "https://apps5.mineco.gob.pe/transparencia/Navegador/Navegar_7.aspx"
+SOURCE_URL = "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx?y=2026&ap=ActProy"
+YEAR = 2026
+DIMENSIONS = {
+    "categoria": "30",
+    "producto": "31",
+    "funcion": "8",
+    "fuente": "14",
+    "rubro": "15",
+    "generica": "24",
+}
+MONEY_FIELDS = ("pia", "pim", "cert", "compromiso", "devengado", "girado")
+
+
+class MefTableParser(HTMLParser):
+    """Extrae las filas tr0, tr1, ... de la tabla de Consulta Amigable."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.active_row = False
+        self.in_cell = False
+        self.cell_parts: list[str] = []
+        self.cells: list[str] = []
+        self.rows: list[list[str]] = []
+        self.page_text: list[str] = []
+
+    def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
+        attributes = dict(attrs)
+        if tag.lower() == "tr" and re.fullmatch(r"tr\d+", attributes.get("id") or ""):
+            self.active_row = True
+            self.cells = []
+        elif self.active_row and tag.lower() == "td":
+            self.in_cell = True
+            self.cell_parts = []
+
+    def handle_data(self, data: str) -> None:
+        if data.strip():
+            self.page_text.append(data)
+        if self.active_row and self.in_cell:
+            self.cell_parts.append(data)
+
+    def handle_endtag(self, tag: str) -> None:
+        if self.active_row and tag.lower() == "td" and self.in_cell:
+            value = " ".join("".join(self.cell_parts).replace("\xa0", " ").split())
+            self.cells.append(value)
+            self.in_cell = False
+            self.cell_parts = []
+        elif self.active_row and tag.lower() == "tr":
+            self.rows.append(self.cells)
+            self.active_row = False
+            self.cells = []
+
+
+def parse_number(value: str, *, percent: bool = False) -> int | float:
+    cleaned = value.replace("\xa0", " ").replace(",", "").replace("%", "").strip()
+    if not cleaned:
+        return 0.0 if percent else 0
+    number = float(cleaned)
+    return round(number, 2) if percent else int(round(number))
+
+
+def build_url(dimension_code: str) -> str:
+    params = [
+        ("_uhc", "yes"),
+        ("0", ""),
+        ("1", "E"),
+        ("2", "11"),
+        ("3", "011"),
+        ("4", "127"),
+        (dimension_code, ""),
+        ("y", str(YEAR)),
+        ("cpage", "1"),
+        ("psize", "400"),
+    ]
+    return f"{BASE_URL}?{urllib.parse.urlencode(params)}"
+
+
+def fetch_html(url: str, attempts: int = 3) -> str:
+    headers = {
+        "User-Agent": "Mozilla/5.0 (compatible; INMP-Presupuesto-Dashboard/1.0)",
+        "Accept": "text/html,application/xhtml+xml",
+        "Accept-Language": "es-PE,es;q=0.9",
+        "Referer": SOURCE_URL,
+    }
+    context = ssl.create_default_context()
+    last_error: Exception | None = None
+
+    for attempt in range(1, attempts + 1):
+        try:
+            request = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(request, timeout=45, context=context) as response:
+                raw = response.read()
+                charset = response.headers.get_content_charset() or "latin-1"
+                return raw.decode(charset, errors="replace")
+        except Exception as exc:  # pragma: no cover - depende de la red del MEF
+            last_error = exc
+            if attempt < attempts:
+                time.sleep(attempt * 3)
+
+    raise RuntimeError(f"El MEF no respondió después de {attempts} intentos: {last_error}")
+
+
+def parse_dimension(html: str, dimension: str) -> tuple[list[dict[str, Any]], str | None]:
+    parser = MefTableParser()
+    parser.feed(html)
+    rows: list[dict[str, Any]] = []
+
+    for cells in parser.rows:
+        label_index = next(
+            (index for index, value in enumerate(cells) if re.match(r"^[\d-]+\s*:", value)),
+            None,
+        )
+        if label_index is None or len(cells) < label_index + 9:
+            continue
+
+        values = cells[label_index + 1 : label_index + 9]
+        rows.append(
+            {
+                "label": cells[label_index],
+                "pia": parse_number(values[0]),
+                "pim": parse_number(values[1]),
+                "cert": parse_number(values[2]),
+                "compromiso": parse_number(values[3]),
+                "atencion": parse_number(values[4]),
+                "devengado": parse_number(values[5]),
+                "girado": parse_number(values[6]),
+                "avance": parse_number(values[7], percent=True),
+            }
+        )
+
+    if not rows:
+        raise ValueError(f"El MEF devolvió cero filas para la dimensión {dimension!r}.")
+
+    page_text = " ".join(" ".join(parser.page_text).split())
+    if "011-127: INSTITUTO NACIONAL MATERNO PERINATAL" not in page_text:
+        raise ValueError(f"La respuesta de {dimension!r} no corresponde a la UE 011-127 INMP.")
+
+    date_match = re.search(
+        r"Última actualización:\s*(\d{1,2}\s+de\s+[A-Za-zÁÉÍÓÚáéíóúñÑ]+\s+de\s+\d{4})",
+        page_text,
+        flags=re.IGNORECASE,
+    )
+    source_date = date_match.group(1) if date_match else None
+    return rows, source_date
+
+
+def totals(rows: list[dict[str, Any]]) -> dict[str, int]:
+    return {field: sum(int(row[field]) for row in rows) for field in MONEY_FIELDS}
+
+
+def validate_snapshot(dimensions: dict[str, list[dict[str, Any]]]) -> None:
+    reference = totals(dimensions["categoria"])
+    if reference["pim"] <= 0 or reference["devengado"] <= 0:
+        raise ValueError("Los totales institucionales recibidos no son válidos.")
+
+    for dimension, rows in dimensions.items():
+        current = totals(rows)
+        differences = {field: current[field] - reference[field] for field in MONEY_FIELDS}
+        # Consulta Amigable muestra montos enteros por fila. Al volver a sumar las
+        # vistas agregadas puede existir una diferencia de redondeo de S/ 1 o S/ 2.
+        if any(abs(value) > 2 for value in differences.values()):
+            raise ValueError(
+                f"La dimensión {dimension!r} no cuadra con Categoría Presupuestal: "
+                f"diferencias={differences}"
+            )
+
+
+def build_snapshot() -> dict[str, Any]:
+    dimensions: dict[str, list[dict[str, Any]]] = {}
+    source_date: str | None = None
+
+    for dimension, code in DIMENSIONS.items():
+        html = fetch_html(build_url(code))
+        rows, page_date = parse_dimension(html, dimension)
+        dimensions[dimension] = rows
+        source_date = source_date or page_date
+
+    validate_snapshot(dimensions)
+    return {
+        "year": YEAR,
+        "source": "Consulta Amigable - MEF",
+        "source_url": SOURCE_URL,
+        "source_last_update": source_date or "no informada por el MEF",
+        "fetched_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
+        "route": {
+            "nivel_gobierno": "E",
+            "sector": "11",
+            "pliego": "011",
+            "unidad_ejecutora": "127",
+            "entidad": "INSTITUTO NACIONAL MATERNO PERINATAL",
+        },
+        "dimension_codes": DIMENSIONS,
+        "totals": totals(dimensions["categoria"]),
+        "dimensions": dimensions,
+    }
+
+
+def write_json_atomic(output: Path, data: dict[str, Any]) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    rendered = json.dumps(data, ensure_ascii=False, indent=2) + "\n"
+    with tempfile.NamedTemporaryFile(
+        mode="w", encoding="utf-8", dir=output.parent, delete=False, prefix=".mef-", suffix=".tmp"
+    ) as handle:
+        handle.write(rendered)
+        temporary_name = handle.name
+    os.replace(temporary_name, output)
+
+
+def main() -> int:
+    project_root = Path(__file__).resolve().parents[1]
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--output",
+        type=Path,
+        default=project_root / "data" / "mef-inmp-2026.json",
+        help="Archivo JSON de salida.",
+    )
+    args = parser.parse_args()
+
+    snapshot = build_snapshot()
+    write_json_atomic(args.output, snapshot)
+    print(
+        f"OK: {args.output} actualizado; PIM={snapshot['totals']['pim']:,}; "
+        f"Devengado={snapshot['totals']['devengado']:,}; corte={snapshot['source_last_update']}"
+    )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
