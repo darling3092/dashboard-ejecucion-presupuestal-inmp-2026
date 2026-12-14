@@ -14,6 +14,7 @@ import re
 import ssl
 import tempfile
 import time
+import unicodedata
 import urllib.parse
 import urllib.request
 from datetime import datetime, timezone
@@ -156,7 +157,15 @@ def parse_dimension(html: str, dimension: str) -> tuple[list[dict[str, Any]], st
         raise ValueError(f"El MEF devolvió cero filas para la dimensión {dimension!r}.")
 
     page_text = " ".join(" ".join(parser.page_text).split())
-    if "011-127: INSTITUTO NACIONAL MATERNO PERINATAL" not in page_text:
+    # La página del MEF intercala espacios normales, NBSP y, en ocasiones,
+    # caracteres de control entre el código y el nombre de la entidad. Se
+    # normaliza y se validan ambos identificadores para no rechazar una
+    # respuesta correcta por una variación puramente tipográfica.
+    identity_text = unicodedata.normalize("NFKC", page_text).upper()
+    identity_text = re.sub(r"\s+", " ", identity_text)
+    has_unit_code = re.search(r"011\s*-\s*127\s*:", identity_text) is not None
+    has_entity_name = "INSTITUTO NACIONAL MATERNO PERINATAL" in identity_text
+    if not (has_unit_code and has_entity_name):
         raise ValueError(f"La respuesta de {dimension!r} no corresponde a la UE 011-127 INMP.")
 
     date_match = re.search(
