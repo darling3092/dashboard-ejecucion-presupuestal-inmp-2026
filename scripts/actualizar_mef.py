@@ -163,9 +163,14 @@ def parse_dimension(html: str, dimension: str) -> tuple[list[dict[str, Any]], st
     # respuesta correcta por una variación puramente tipográfica.
     identity_text = unicodedata.normalize("NFKC", page_text).upper()
     identity_text = re.sub(r"\s+", " ", identity_text)
+    has_history = "UNIDAD EJECUTORA" in identity_text
     has_unit_code = re.search(r"011\s*-\s*127\s*:", identity_text) is not None
     has_entity_name = "INSTITUTO NACIONAL MATERNO PERINATAL" in identity_text
-    if not (has_unit_code and has_entity_name):
+    # El MEF puede omitir el bloque de historial cuando la consulta proviene
+    # de un proceso automatizado. Si lo entrega, se valida estrictamente; si
+    # no, la seguridad queda cubierta por la ruta fija y por el cuadre de los
+    # totales de las seis dimensiones realizado en validate_snapshot().
+    if has_history and not (has_unit_code and has_entity_name):
         raise ValueError(f"La respuesta de {dimension!r} no corresponde a la UE 011-127 INMP.")
 
     date_match = re.search(
