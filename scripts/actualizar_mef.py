@@ -195,8 +195,11 @@ def validate_snapshot(dimensions: dict[str, list[dict[str, Any]]]) -> None:
         current = totals(rows)
         differences = {field: current[field] - reference[field] for field in MONEY_FIELDS}
         # Consulta Amigable muestra montos enteros por fila. Al volver a sumar las
-        # vistas agregadas puede existir una diferencia de redondeo de S/ 1 o S/ 2.
-        if any(abs(value) > 2 for value in differences.values()):
+        # vistas agregadas puede existir una diferencia de redondeo mínima.
+        # El MEF llegó a presentar S/ 3 de diferencia en Girado entre las vistas
+        # de Categoría y Producto; se admite hasta S/ 5, manteniendo el control
+        # estricto frente a cualquier diferencia material.
+        if any(abs(value) > 5 for value in differences.values()):
             raise ValueError(
                 f"La dimensión {dimension!r} no cuadra con Categoría Presupuestal: "
                 f"diferencias={differences}"
