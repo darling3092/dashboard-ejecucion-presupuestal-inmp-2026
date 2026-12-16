@@ -2,8 +2,9 @@ name: Actualizar datos MEF del INMP
 
 on:
   schedule:
-    # 09:15 y 17:15 de Lima (UTC-5). GitHub programa los cron en UTC.
-    - cron: "15 14,22 * * *"
+    # 12:30 y 18:30 de Lima (UTC-5), después del corte diario del MEF.
+    # GitHub programa los cron en UTC y puede aplicar una demora operativa.
+    - cron: "30 17,23 * * *"
   workflow_dispatch:
 
 permissions:
