@@ -2,9 +2,10 @@ name: Actualizar datos MEF del INMP
 
 on:
   schedule:
-    # 12:30 y 18:30 de Lima (UTC-5), después del corte diario del MEF.
-    # GitHub programa los cron en UTC y puede aplicar una demora operativa.
-    - cron: "30 17,23 * * *"
+    # Cada 2 horas entre 08:37 y 20:37 de Lima (UTC-5).
+    # Se usan minutos no redondos para reducir demoras de GitHub Actions.
+    - cron: "37 13,15,17,19,21,23 * * *"
+    - cron: "37 1 * * *"
   workflow_dispatch:
 
 permissions:
@@ -34,13 +35,18 @@ jobs:
       - name: Validar el JSON generado
         run: python -m json.tool data/mef-inmp-2026.json > /dev/null
 
-      - name: Publicar cambios cuando existan
+      - name: Publicar solamente cuando cambien los datos del MEF
         shell: bash
         run: |
-          if git diff --quiet -- data/mef-inmp-2026.json; then
-            echo "El MEF no publicó cambios nuevos."
+          git show HEAD:data/mef-inmp-2026.json | jq -S 'del(.fetched_at)' > /tmp/mef-anterior.json
+          jq -S 'del(.fetched_at)' data/mef-inmp-2026.json > /tmp/mef-nuevo.json
+
+          if cmp -s /tmp/mef-anterior.json /tmp/mef-nuevo.json; then
+            git restore data/mef-inmp-2026.json
+            echo "El MEF todavía no publicó cambios nuevos."
             exit 0
           fi
+
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/mef-inmp-2026.json
