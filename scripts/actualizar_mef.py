@@ -206,15 +206,68 @@ def validate_snapshot(dimensions: dict[str, list[dict[str, Any]]]) -> None:
             )
 
 
-def build_snapshot() -> dict[str, Any]:
-    dimensions: dict[str, list[dict[str, Any]]] = {}
-    source_date: str | None = None
+def fetch_validated_dimension(
+    dimension: str, code: str, attempts: int = 3
+) -> tuple[list[dict[str, Any]], str | None]:
+    """Reintenta respuestas temporales incompletas sin publicar datos parciales."""
+    last_error: Exception | None = None
+    for attempt in range(1, attempts + 1):
+        try:
+            html = fetch_html(build_url(code), attempts=1)
+            return parse_dimension(html, dimension)
+        except (ValueError, RuntimeError) as error:
+            last_error = error
+            if attempt < attempts:
+                print(
+                    f"MEF: respuesta inválida en {dimension} "
+                    f"(intento {attempt}/{attempts}): {error}. "
+                    "Se reintentará de forma controlada.",
+                    flush=True,
+                )
+                time.sleep(2 * attempt)
 
+    raise RuntimeError(
+        f"No fue posible validar la dimensión {dimension!r} "
+        f"tras {attempts} intentos. Se conserva el último corte válido."
+    ) from last_error
+
+
+def build_snapshot(
+    previous: dict[str, Any] | None = None
+) -> dict[str, Any] | None:
+    # Una comprobación barata evita consultar las seis vistas si el MEF
+    # todavía muestra el mismo corte y los mismos valores de categoría.
+    category_rows, category_date = fetch_validated_dimension(
+        "categoria", DIMENSIONS["categoria"]
+    )
+    source_date = category_date or "no informada por el MEF"
+
+    if previous is not None:
+        same_date = previous.get("source_last_update") == source_date
+        same_categories = (
+            previous.get("dimensions", {}).get("categoria") == category_rows
+        )
+        if same_date and same_categories:
+            print(
+                f"MEF sin cambios: corte {source_date}. "
+                "Se omiten las otras cinco consultas.",
+                flush=True,
+            )
+            return None
+
+    dimensions: dict[str, list[dict[str, Any]]] = {
+        "categoria": category_rows
+    }
     for dimension, code in DIMENSIONS.items():
-        html = fetch_html(build_url(code))
-        rows, page_date = parse_dimension(html, dimension)
+        if dimension == "categoria":
+            continue
+        rows, page_date = fetch_validated_dimension(dimension, code)
+        if category_date and page_date and page_date != category_date:
+            raise ValueError(
+                f"Cortes MEF distintos: categoría={category_date}, "
+                f"{dimension}={page_date}. No se publica una mezcla."
+            )
         dimensions[dimension] = rows
-        source_date = source_date or page_date
 
     validate_snapshot(dimensions)
     return {
@@ -258,7 +311,16 @@ def main() -> int:
     )
     args = parser.parse_args()
 
-    snapshot = build_snapshot()
+    previous = None
+    if args.output.exists():
+        previous = json.loads(args.output.read_text(encoding="utf-8"))
+        if previous.get("route", {}).get("unidad_ejecutora") != "127":
+            raise ValueError("El JSON anterior no corresponde a la UE 011-127")
+
+    snapshot = build_snapshot(previous)
+    if snapshot is None:
+        return 0
+
     write_json_atomic(args.output, snapshot)
     print(
         f"OK: {args.output} actualizado; PIM={snapshot['totals']['pim']:,}; "
