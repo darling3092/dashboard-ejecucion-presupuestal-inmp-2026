@@ -2,8 +2,8 @@
   "year": 2026,
   "source": "Consulta Amigable - MEF",
   "source_url": "https://apps5.mineco.gob.pe/transparencia/Navegador/default.aspx?y=2026&ap=ActProy",
-  "source_last_update": "29 de diciembre de 2026",
-  "fetched_at": "2026-12-30T20:25:41+00:00",
+  "source_last_update": "30 de diciembre de 2026",
+  "fetched_at": "2026-12-31T20:40:40+00:00",
   "route": {
     "nivel_gobierno": "E",
     "sector": "11",
@@ -21,11 +21,11 @@
   },
   "totals": {
     "pia": 191002409,
-    "pim": 231678392,
-    "cert": 229680936,
-    "compromiso": 229434528,
-    "devengado": 226412096,
-    "girado": 219325560
+    "pim": 233890855,
+    "cert": 231050418,
+    "compromiso": 232190461,
+    "devengado": 227818787,
+    "girado": 219487887
   },
   "dimensions": {
     "categoria": [
@@ -33,31 +33,31 @@
         "label": "0002: SALUD MATERNO NEONATAL",
         "pia": 28670993,
         "pim": 63286905,
-        "cert": 63201066,
-        "compromiso": 63153798,
-        "atencion": 63138110,
-        "devengado": 62978884,
-        "girado": 62313466,
+        "cert": 63268066,
+        "compromiso": 63287798,
+        "atencion": 63205110,
+        "devengado": 62994134,
+        "girado": 62396946,
         "avance": 99.5
       },
       {
         "label": "0016: TBC-VIH/SIDA",
         "pia": 147720,
-        "pim": 468310,
-        "cert": 412810,
-        "compromiso": 468700,
-        "atencion": 412810,
-        "devengado": 356920,
+        "pim": 474560,
+        "cert": 474560,
+        "compromiso": 592200,
+        "atencion": 468310,
+        "devengado": 385420,
         "girado": 356920,
-        "avance": 76.2
+        "avance": 81.2
       },
       {
         "label": "0018: ENFERMEDADES NO TRANSMISIBLES",
         "pia": 184284,
         "pim": 699575,
-        "cert": 677072,
-        "compromiso": 676662,
-        "atencion": 676662,
+        "cert": 699572,
+        "compromiso": 721662,
+        "atencion": 699162,
         "devengado": 673272,
         "girado": 670027,
         "avance": 96.2
@@ -66,9 +66,9 @@
         "label": "0024: PREVENCION Y CONTROL DEL CANCER",
         "pia": 321585,
         "pim": 854543,
-        "cert": 832043,
-        "compromiso": 832043,
-        "atencion": 832043,
+        "cert": 854543,
+        "compromiso": 877043,
+        "atencion": 854543,
         "devengado": 832043,
         "girado": 827477,
         "avance": 97.4
@@ -80,28 +80,28 @@
         "cert": 239922,
         "compromiso": 249922,
         "atencion": 239915,
-        "devengado": 229915,
+        "devengado": 239915,
         "girado": 228937,
-        "avance": 95.8
+        "avance": 100.0
       },
       {
         "label": "0104: REDUCCION DE LA MORTALIDAD POR EMERGENCIAS Y URGENCIAS MEDICAS",
         "pia": 7304269,
         "pim": 17642271,
         "cert": 17585896,
-        "compromiso": 17586491,
-        "atencion": 17579611,
-        "devengado": 17563697,
-        "girado": 17226563,
+        "compromiso": 17580491,
+        "atencion": 17573611,
+        "devengado": 17572017,
+        "girado": 17225064,
         "avance": 99.6
       },
       {
         "label": "0129: PREVENCION Y MANEJO DE CONDICIONES SECUNDARIAS DE SALUD EN PERSONAS CON DISCAPACIDAD",
         "pia": 97204,
         "pim": 368872,
-        "cert": 346372,
-        "compromiso": 346372,
-        "atencion": 346372,
+        "cert": 368872,
+        "compromiso": 391372,
+        "atencion": 368872,
         "devengado": 346372,
         "girado": 344743,
         "avance": 93.9
@@ -132,34 +132,34 @@
         "label": "1002: PRODUCTOS ESPECIFICOS PARA REDUCCION DE LA VIOLENCIA CONTRA LA MUJER",
         "pia": 10000,
         "pim": 113629,
-        "cert": 103129,
-        "compromiso": 103129,
-        "atencion": 103129,
-        "devengado": 98179,
+        "cert": 110829,
+        "compromiso": 118529,
+        "atencion": 110829,
+        "devengado": 103129,
         "girado": 98179,
-        "avance": 86.4
+        "avance": 90.8
       },
       {
         "label": "9001: ACCIONES CENTRALES",
         "pia": 28735214,
-        "pim": 32011755,
-        "cert": 31461847,
-        "compromiso": 31645428,
-        "atencion": 31403077,
-        "devengado": 31226212,
-        "girado": 27838688,
-        "avance": 97.5
+        "pim": 31882555,
+        "cert": 31861863,
+        "compromiso": 32450139,
+        "atencion": 31846889,
+        "devengado": 31401207,
+        "girado": 27839559,
+        "avance": 98.5
       },
       {
         "label": "9002: ASIGNACIONES PRESUPUESTARIAS QUE NO RESULTAN EN PRODUCTOS",
         "pia": 125078177,
-        "pim": 114564723,
-        "cert": 113400622,
-        "compromiso": 112951826,
-        "atencion": 112462263,
-        "devengado": 110708060,
-        "girado": 108106168,
-        "avance": 96.6
+        "pim": 116900136,
+        "cert": 114166138,
+        "compromiso": 114501148,
+        "atencion": 113240228,
+        "devengado": 111872736,
+        "girado": 108185643,
+        "avance": 95.7
       }
     ],
     "producto": [
@@ -181,9 +181,9 @@
         "cert": 220276,
         "compromiso": 230276,
         "atencion": 220269,
-        "devengado": 210269,
+        "devengado": 220269,
         "girado": 209290,
-        "avance": 95.5
+        "avance": 100.0
       },
       {
         "label": "3000005: ADOLESCENTES ACCEDEN A SERVICIOS DE SALUD PARA PREVENCION DEL EMBARAZO",
@@ -200,9 +200,9 @@
         "label": "3000365: ATENCION DEL CANCER DE CUELLO UTERINO PARA EL ESTADIAJE Y TRATAMIENTO",
         "pia": 321585,
         "pim": 774298,
-        "cert": 751798,
-        "compromiso": 751798,
-        "atencion": 751798,
+        "cert": 774298,
+        "compromiso": 796798,
+        "atencion": 774298,
         "devengado": 751798,
         "girado": 747232,
         "avance": 97.1
@@ -222,9 +222,9 @@
         "label": "3000612: SINTOMATICOS RESPIRATORIOS CON DESPISTAJE DE TUBERCULOSIS",
         "pia": 60000,
         "pim": 180000,
-        "cert": 135000,
-        "compromiso": 135000,
-        "atencion": 135000,
+        "cert": 180000,
+        "compromiso": 225000,
+        "atencion": 180000,
         "devengado": 135000,
         "girado": 135000,
         "avance": 75.0
@@ -269,17 +269,17 @@
         "cert": 17135628,
         "compromiso": 17136224,
         "atencion": 17129344,
-        "devengado": 17114160,
-        "girado": 16779095,
-        "avance": 99.6
+        "devengado": 17128480,
+        "girado": 16783595,
+        "avance": 99.7
       },
       {
         "label": "3000688: PERSONAS CON DISCAPACIDAD RECIBEN ATENCION DE REHABILITACION EN ESTABLECIMIENTOS DE SALUD",
         "pia": 97204,
         "pim": 368872,
-        "cert": 346372,
-        "compromiso": 346372,
-        "atencion": 346372,
+        "cert": 368872,
+        "compromiso": 391372,
+        "atencion": 368872,
         "devengado": 346372,
         "girado": 344743,
         "avance": 93.9
@@ -288,9 +288,9 @@
         "label": "3000691: SERVICIOS DE ATENCION DE TUBERCULOSIS CON MEDIDAS DE CONTROL DE INFECCIONES Y BIOSEGURIDAD EN EL PERSONAL DE SALUD",
         "pia": 14000,
         "pim": 42000,
-        "cert": 31500,
-        "compromiso": 31500,
-        "atencion": 31500,
+        "cert": 42000,
+        "compromiso": 52500,
+        "atencion": 42000,
         "devengado": 31500,
         "girado": 31500,
         "avance": 75.0
@@ -333,19 +333,19 @@
         "pia": 111270,
         "pim": 454774,
         "cert": 450268,
-        "compromiso": 450267,
-        "atencion": 450267,
-        "devengado": 449537,
-        "girado": 447468,
-        "avance": 98.8
+        "compromiso": 444267,
+        "atencion": 444267,
+        "devengado": 443537,
+        "girado": 441468,
+        "avance": 97.5
       },
       {
         "label": "3000811: TAMIZAJE Y DIAGNOSTICO DE RECIEN NACIDO CON RETINOPATIA DE LA PREMATURIDAD (ROP)",
         "pia": 82632,
         "pim": 265719,
-        "cert": 243219,
-        "compromiso": 243219,
-        "atencion": 243219,
+        "cert": 265719,
+        "compromiso": 288219,
+        "atencion": 265719,
         "devengado": 243219,
         "girado": 242700,
         "avance": 91.5
@@ -354,12 +354,12 @@
         "label": "3000909: NIÑAS, NIÑOS Y ADOLESCENTES VICTIMAS DIRECTAS E INDIRECTAS DE MALTRATO INFANTIL Y VIOLENCIA SEXUAL CON PROBLEMAS DE CONDUCTA SEXUAL, RECIBEN TRATAMIENTO COGNITIVO-CONDUCTUALES ADECUADOS",
         "pia": 10000,
         "pim": 113629,
-        "cert": 103129,
-        "compromiso": 103129,
-        "atencion": 103129,
-        "devengado": 98179,
+        "cert": 110829,
+        "compromiso": 118529,
+        "atencion": 110829,
+        "devengado": 103129,
         "girado": 98179,
-        "avance": 86.4
+        "avance": 90.8
       },
       {
         "label": "3033254: NIÑOS Y NIÑAS CON VACUNA COMPLETA",
@@ -390,9 +390,9 @@
         "cert": 9163158,
         "compromiso": 9163158,
         "atencion": 9163158,
-        "devengado": 9159408,
-        "girado": 9089051,
-        "avance": 99.9
+        "devengado": 9163158,
+        "girado": 9128551,
+        "avance": 100.0
       },
       {
         "label": "3033296: ATENCION DEL PARTO COMPLICADO NO QUIRURGICO",
@@ -445,31 +445,42 @@
         "cert": 13409234,
         "compromiso": 13406873,
         "atencion": 13392785,
-        "devengado": 13389284,
-        "girado": 13015737,
+        "devengado": 13392784,
+        "girado": 13037737,
         "avance": 99.9
       },
       {
         "label": "3033306: ATENCION DEL RECIEN NACIDO CON COMPLICACIONES",
         "pia": 4246564,
         "pim": 6047605,
-        "cert": 5989105,
-        "compromiso": 5978624,
-        "atencion": 5977024,
-        "devengado": 5956724,
-        "girado": 5949764,
+        "cert": 6047605,
+        "compromiso": 6095624,
+        "atencion": 6035524,
+        "devengado": 5959224,
+        "girado": 5952494,
         "avance": 98.5
       },
       {
         "label": "3033307: ATENCION DEL RECIEN NACIDO CON COMPLICACIONES QUE REQUIERE UNIDAD DE CUIDADOS INTENSIVOS NEONATALES - UCIN",
         "pia": 7822194,
         "pim": 19132480,
-        "cert": 19123871,
-        "compromiso": 19112854,
-        "atencion": 19112854,
-        "devengado": 19049929,
-        "girado": 18920608,
+        "cert": 19132371,
+        "compromiso": 19129854,
+        "atencion": 19121354,
+        "devengado": 19055429,
+        "girado": 18939858,
         "avance": 99.6
+      },
+      {
+        "label": "3043960: POBLACION ADOLESCENTE INFORMADA SOBRE INFECCIONES DE TRANSMISION SEXUAL y VIH/SIDA",
+        "pia": 0,
+        "pim": 6250,
+        "cert": 6250,
+        "compromiso": 12500,
+        "atencion": 0,
+        "devengado": 0,
+        "girado": 0,
+        "avance": 0.0
       },
       {
         "label": "3043968: POBLACION CON INFECCIONES DE TRANSMISION SEXUAL RECIBEN TRATAMIENTO SEGUN GUIA CLINICAS",
@@ -478,9 +489,9 @@
         "cert": 87500,
         "compromiso": 108500,
         "atencion": 87500,
-        "devengado": 66500,
+        "devengado": 87500,
         "girado": 66500,
-        "avance": 76.0
+        "avance": 100.0
       },
       {
         "label": "3043970: MUJERES GESTANTES REACTIVAS Y NIÑOS EXPUESTOS AL VIH/SIDA RECIBEN TRATAMIENTO OPORTUNO",
@@ -489,33 +500,33 @@
         "cert": 158810,
         "compromiso": 193700,
         "atencion": 158810,
-        "devengado": 123920,
+        "devengado": 131420,
         "girado": 123920,
-        "avance": 78.0
+        "avance": 82.8
       },
       {
         "label": "3999999: SIN PRODUCTO",
         "pia": 153813391,
-        "pim": 146534478,
-        "cert": 144820469,
-        "compromiso": 144555253,
-        "atencion": 143823339,
-        "devengado": 141892273,
-        "girado": 135902856,
-        "avance": 96.8
+        "pim": 148740691,
+        "cert": 145986001,
+        "compromiso": 146909287,
+        "atencion": 145045117,
+        "devengado": 143231943,
+        "girado": 135983202,
+        "avance": 96.3
       }
     ],
     "funcion": [
       {
         "label": "20: SALUD",
         "pia": 182262016,
-        "pim": 225557501,
-        "cert": 223832175,
-        "compromiso": 223585766,
-        "atencion": 222765386,
-        "devengado": 220563335,
-        "girado": 213530706,
-        "avance": 97.8
+        "pim": 227769964,
+        "cert": 225201657,
+        "compromiso": 226341700,
+        "atencion": 224178864,
+        "devengado": 221970025,
+        "girado": 213653906,
+        "avance": 97.5
       },
       {
         "label": "24: PREVISION SOCIAL",
@@ -525,7 +536,7 @@
         "compromiso": 5848761,
         "atencion": 5848761,
         "devengado": 5848761,
-        "girado": 5794854,
+        "girado": 5833980,
         "avance": 95.6
       }
     ],
@@ -533,83 +544,83 @@
       {
         "label": "1: RECURSOS ORDINARIOS",
         "pia": 188185589,
-        "pim": 202858644,
-        "cert": 201062749,
-        "compromiso": 201682512,
-        "atencion": 200867390,
-        "devengado": 199216481,
-        "girado": 193893738,
-        "avance": 98.2
+        "pim": 205071107,
+        "cert": 202362449,
+        "compromiso": 204324201,
+        "atencion": 202303042,
+        "devengado": 200484129,
+        "girado": 194027234,
+        "avance": 97.8
       },
       {
         "label": "2: RECURSOS DIRECTAMENTE RECAUDADOS",
         "pia": 2816820,
         "pim": 3659700,
-        "cert": 3606117,
-        "compromiso": 3606106,
-        "atencion": 3605594,
-        "devengado": 3499375,
-        "girado": 3305773,
+        "cert": 3615513,
+        "compromiso": 3621631,
+        "atencion": 3605473,
+        "devengado": 3498644,
+        "girado": 3302506,
         "avance": 95.6
       },
       {
         "label": "4: DONACIONES Y TRANSFERENCIAS",
         "pia": 0,
         "pim": 25160048,
-        "cert": 25012071,
-        "compromiso": 24145910,
-        "atencion": 24141163,
-        "devengado": 23696240,
-        "girado": 22126049,
-        "avance": 94.2
+        "cert": 25072457,
+        "compromiso": 24244629,
+        "atencion": 24119110,
+        "devengado": 23836013,
+        "girado": 22158146,
+        "avance": 94.7
       }
     ],
     "rubro": [
       {
         "label": "00: RECURSOS ORDINARIOS",
         "pia": 188185589,
-        "pim": 202858644,
-        "cert": 201062749,
-        "compromiso": 201682512,
-        "atencion": 200867390,
-        "devengado": 199216481,
-        "girado": 193893738,
-        "avance": 98.2
+        "pim": 205071107,
+        "cert": 202362449,
+        "compromiso": 204324201,
+        "atencion": 202303042,
+        "devengado": 200484129,
+        "girado": 194027234,
+        "avance": 97.8
       },
       {
         "label": "09: RECURSOS DIRECTAMENTE RECAUDADOS",
         "pia": 2816820,
         "pim": 3659700,
-        "cert": 3606117,
-        "compromiso": 3606106,
-        "atencion": 3605594,
-        "devengado": 3499375,
-        "girado": 3305773,
+        "cert": 3615513,
+        "compromiso": 3621631,
+        "atencion": 3605473,
+        "devengado": 3498644,
+        "girado": 3302506,
         "avance": 95.6
       },
       {
         "label": "13: DONACIONES Y TRANSFERENCIAS",
         "pia": 0,
         "pim": 25160048,
-        "cert": 25012071,
-        "compromiso": 24145910,
-        "atencion": 24141163,
-        "devengado": 23696240,
-        "girado": 22126049,
-        "avance": 94.2
+        "cert": 25072457,
+        "compromiso": 24244629,
+        "atencion": 24119110,
+        "devengado": 23836013,
+        "girado": 22158146,
+        "avance": 94.7
       }
     ],
     "generica": [
       {
         "label": "5-21: PERSONAL Y OBLIGACIONES SOCIALES",
         "pia": 153231440,
-        "pim": 153867874,
+        "pim": 153356941,
         "cert": 153354736,
         "compromiso": 153354722,
         "atencion": 153354702,
         "devengado": 153348156,
-        "girado": 149258008,
-        "avance": 99.7
+        "girado": 149261088,
+        "avance": 100.0
       },
       {
         "label": "5-22: PENSIONES Y OTRAS PRESTACIONES SOCIALES",
@@ -619,41 +630,41 @@
         "compromiso": 5890761,
         "atencion": 5890761,
         "devengado": 5890761,
-        "girado": 5794854,
+        "girado": 5833980,
         "avance": 95.6
       },
       {
         "label": "5-23: BIENES Y SERVICIOS",
         "pia": 28867674,
-        "pim": 70345420,
-        "cert": 69150793,
-        "compromiso": 68904397,
-        "atencion": 68084038,
-        "devengado": 65986214,
-        "girado": 63382937,
-        "avance": 93.8
+        "pim": 71117236,
+        "cert": 70520275,
+        "compromiso": 71660331,
+        "atencion": 69497516,
+        "devengado": 67392904,
+        "girado": 63503057,
+        "avance": 94.8
       },
       {
         "label": "5-25: OTROS GASTOS",
         "pia": 162902,
-        "pim": 304001,
+        "pim": 305581,
         "cert": 304001,
         "compromiso": 304001,
         "atencion": 304001,
         "devengado": 304001,
         "girado": 150168,
-        "avance": 100.0
+        "avance": 99.5
       },
       {
         "label": "6-26: ADQUISICION DE ACTIVOS NO FINANCIEROS",
         "pia": 0,
-        "pim": 998206,
+        "pim": 2948206,
         "cert": 980645,
         "compromiso": 980645,
         "atencion": 980645,
         "devengado": 882964,
         "girado": 739593,
-        "avance": 88.5
+        "avance": 29.9
       }
     ]
   }
